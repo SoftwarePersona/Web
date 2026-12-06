@@ -72,7 +72,7 @@ function App() {
   const icons = [<><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></>,<><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></>,<><circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/></>];
   return <div className="app">
     <aside className="sidebar">
-      <a className="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="m7 12 3 3 7-7"/></svg>Adım</a>
+      <a className="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="m7 12 3 3 7-7"/></svg>Adım</a>
       <div className="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><label className="sr-only" htmlFor="search">Görevlerde ara</label><input id="search" type="search" placeholder="Ara" value={query} onChange={event=>setQuery(event.target.value)}/></div>
       <p className="sidebar-label">Listelerim</p>
       <nav aria-label="Görev listeleri">{['Tümü','Devam eden','Tamamlanan'].map((value,index)=><button key={value} className={filter===value ? 'nav-item selected':'nav-item'} aria-pressed={filter===value} onClick={()=>{setFilter(value);setDeleting(null);}}><span className={`nav-icon icon-${index}`}><svg viewBox="0 0 24 24" aria-hidden="true">{icons[index]}</svg></span><span>{names[value]}</span><span className="count">{index===0 ? tasks.length:index===1 ? tasks.length-completed:completed}</span></button>)}</nav>
@@ -93,3 +93,4 @@ function App() {
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
+

@@ -1,79 +1,65 @@
-# Adım — Görev Takibi
+# Adım
 
-Software Persona Web Geliştirme / JavaScript projesi. React ve sade CSS ile geliştirilmiş, kişisel görev takip uygulaması.
+React ile geliştirdiğim kişisel görev takip uygulaması. Görev ekleme, düzenleme, silme, öncelik belirleme ve tamamlanma durumunu takip etme işlemlerini destekler.
 
-## Bağlantılar
+[Canlı demo](https://gecekodu.github.io/adim-web/)
 
-- Kaynak kod: https://github.com/gecekodu/adim-web
-- Uygulama: https://gecekodu.github.io/adim-web/
+![Adım uygulaması](docs/ekran-goruntusu.jpg)
 
 ## Özellikler
 
-- Görev ekleme, listeleme, başlık ve öncelik düzenleme
-- Onay adımıyla silme
-- Tamamlandı / devam ediyor durumunu değiştirme
-- Türkçe metin araması ve durum filtreleri
-- Toplam, tamamlanan ve devam eden görev sayıları
-- LocalStorage ile tarayıcıda kalıcı saklama
-- Telefon ekranına uyarlanan düzen
+- Görev ekleme, düzenleme ve onaylı silme
+- Son silinen görevi geri alma
+- Tamamlanan ve devam eden görevleri filtreleme
+- Görev başlığına göre arama
+- Öncelik ve başlığa göre sıralama
+- Tamamlanan görevleri gizleme
+- LocalStorage ile kalıcı kayıt
+- Mobil ekranlara uyumlu arayüz
 
-## Yerelde çalıştırma
+## Kullanılan teknolojiler
 
-Bu klasörde terminal açın:
+- React
+- JavaScript
+- CSS
+- Vite
+- LocalStorage
+- GitHub Pages
 
-```sh
+## Kurulum
+
+Node.js 22 veya üzeri gerekir.
+
+```bash
 npm install
 npm run dev
 ```
 
-Terminalin yazdığı yerel adresi tarayıcıda açın. Yayın dosyalarını `npm run build` üretir. Çıktı klasörü `dist` olur.
+Uygulamayı terminalde belirtilen yerel adresten açabilirsiniz.
 
-## Dosyaları tanıyalım
+## Üretim derlemesi
 
-- `index.html`: Tarayıcının açtığı başlangıç dosyası.
-- `src/main.jsx`: Form, görev listesi ve işlemler. `useState`, ekrandaki güncel veriyi tutar.
-- `src/style.css`: Görünüm ve farklı ekran genişliklerine uyum.
-- `package.json`: Kullanılan paketler ve çalıştırma komutları.
+```bash
+npm run build
+npm run preview
+```
 
-Ekleme yeni bir nesne oluşturur. Düzenleme, `map` ile ilgili görevi değiştirir. Silme, `filter` ile o görevi listeden çıkarır. İşlem başarılı olduğunda yeni liste LocalStorage'a yazılır ve React ekranı günceller.
+Yayın dosyaları `dist` klasöründe oluşturulur. Proje GitHub Pages veya Netlify gibi statik site servislerinde yayınlanabilir.
 
-Veriler yalnızca kullanılan tarayıcıda saklanır; cihazlar arasında eşitlenmez. Tarayıcı verileri temizlenirse görevler de silinir. Depolama engellenirse uygulama hata mesajı gösterir.
+## Proje yapısı
 
-## Doğrulama
+```text
+src/
+  main.jsx       # Uygulama bileşeni ve görev işlemleri
+  style.css      # Arayüz stilleri
+docs/
+  ekran-goruntusu.jpg
+index.html
+vite.config.js
+```
 
-6 Aralık 2026 tarihinde üretim derlemesi başarıyla tamamlandı. Gerçek tarayıcıda ekleme, düzenleme, tamamlanma durumu, silme onayı, arama, durum filtresi ve sayfa yenilemesinden sonra kalıcılık kontrol edildi. Yenilenen arayüzde ekleme, düzenleme ve silme tekrar denendi. 390 piksel telefon ve 1280 piksel masaüstü görünümü kontrol edildi. Tarayıcı konsolunda hata görülmedi. GitHub Pages üzerindeki canlı sürümde ekleme, düzenleme, tamamlama, sayfa yenilemesinden sonra kalıcılık, silme ve geri alma ayrıca doğrulandı.
+## Veri saklama
 
-## Ekran görüntüsü
+Görevler kullanılan tarayıcının LocalStorage alanında saklanır. Farklı cihazlar ve adresler arasında eşitleme yapılmaz. Tarayıcı verilerinin temizlenmesi görevleri de siler. Son silmeyi geri alma özelliği sayfa yenilenene kadar kullanılabilir.
 
-Görüntüdeki görevler örnektir; yeni tarayıcıda liste boş açılır.
-
-![Adım görev takip ekranı](docs/ekran-goruntusu.jpg)
-
-## Teslim durumu
-
-- [x] React ile dört temel işlem
-- [x] Tarayıcıda işlev kontrolü
-- [x] Gerçek ekran görüntüsü
-- [x] Public GitHub deposu
-- [x] Çalışan yayın bağlantısı
-
-GitHub'a yalnızca bu klasörün içeriği yüklenmelidir. Ders dosyaları ve backend projesi bu projeye dahil değildir.
-
-## Tasarım yaklaşımı
-
-Beyaz liste yüzeyi, açık gri kenar çubuğu ve mavi vurgu kullanılır. Yazı tipi Arial / Helvetica'dır. Görev ekleme ve düzenleme, klavye odağını içinde tutan yerel dialog penceresinde yapılır. Escape ile kapatılabilir. Liste satırına tıklamak düzenleyiciyi açar.
-
-
-## Liste kontrolleri
-
-Görevler eklenme sırası, öncelik veya Türkçe başlık sırasına göre gösterilebilir. Tüm görevler görünümünde tamamlananlar gizlenebilir. Görünüm seçimleri sayfa yenilendiğinde sıfırlanır; görevler korunur.
-
-Silme işleminden sonra `Son silmeyi geri al` düğmesi son silinen görevi geri getirir. Bu olanak yalnızca açık oturumda geçerlidir; sayfa yenilendiğinde sıfırlanır. Sıralama, tamamlananları gizleme ve geçici bir görevi silip geri alma gerçek tarayıcıda doğrulandı.
-
-
-
-## Yayınlama
-
-GitHub Pages, `gh-pages` dalındaki hazır `dist` çıktısını sunar. Kaynak kod `main` dalındadır. Hesaptaki Actions faturalandırma kilidi nedeniyle otomatik derleme kullanılmamaktadır. Yerelde `npm run build` ile derleyin; `dist` içeriğini `.nojekyll` dosyasıyla birlikte `gh-pages` dalına yükleyin. `netlify.toml`, istenirse Netlify'a geçiş için korunmuştur.
-
-
+Software Persona Web Geliştirme / JavaScript projesi.
